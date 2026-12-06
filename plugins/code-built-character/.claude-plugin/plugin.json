@@ -1,0 +1,10 @@
+{
+  "name": "code-built-character",
+  "description": "Build a stylized, rigged, fully animated 3D character from code: signed distance fields, Blender 4.5 Rigify, a numpy paint bake, numeric gates, three.js and Unity renders and an independent critic loop. Includes a runnable kit and an original example character.",
+  "version": "1.0.0",
+  "author": {
+    "name": "luccacerfz"
+  },
+  "license": "MIT",
+  "keywords": ["blender", "rigify", "threejs", "unity", "sdf", "procedural", "animation", "game-art", "tech-art"]
+}

@@ -1,0 +1,52 @@
+{
+  "goal": "One sentence: which character, which reference, what 'close' means.",
+  "rules": [
+    "the reference stays in the browser: no downloads, tracing, projection, image-to-3D, or upload",
+    "private study: never published, never shipped in a game",
+    "one writer per file; one Blender build at a time",
+    "run the full build and node tools/verify.mjs once per round as the regression gate"
+  ],
+  "rubric": {
+    "silhouette_proportions": 25,
+    "part_shapes": 25,
+    "palette": 10,
+    "painted_texture": 15,
+    "material_light_presentation": 15,
+    "animation_and_integrity": 10
+  },
+  "judging": "independent critic opens the reference itself and compares with studio renders; score 0-10 per row, weighted",
+  "stop": {
+    "target": 8.5,
+    "plateau": "two consecutive rounds gaining < 0.3: show the renders to the user and ask",
+    "note": "a character built from code has a ceiling below a hand sculpt; say so before the loop starts"
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "what": "what changed this round, in one or two sentences",
+      "gate": "verify.mjs result and any numbers worth keeping (triangles, round-trip error)",
+      "paint": "PAINTSTATS table or its key lines: crease %, rim %, L* by tone",
+      "score": null,
+      "note": "what the critic saw and did not see; what you accepted, disputed, or what was withdrawn"
+    },
+    {
+      "n": 2,
+      "what": "",
+      "gate": "",
+      "paint": "",
+      "score": {
+        "three": 0.0,
+        "unity": 0.0,
+        "rows": {
+          "silhouette_proportions": 0.0,
+          "part_shapes": 0.0,
+          "palette": 0.0,
+          "painted_texture": 0.0,
+          "material_light_presentation": { "three": 0.0, "unity": 0.0 },
+          "animation_and_integrity": 0.0
+        }
+      },
+      "note": ""
+    }
+  ]
+}

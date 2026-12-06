@@ -1,0 +1,13 @@
+{
+  "name": "code-built-character-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "./build.sh",
+    "check": "node tools/verify.mjs",
+    "start": "node tools/serve.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

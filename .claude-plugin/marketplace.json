@@ -1,0 +1,14 @@
+{
+  "name": "code-built-character-skill",
+  "description": "A Claude Code skill and runnable kit for building a rigged, fully animated 3D character from code: SDF modelling, Blender Rigify, numpy-baked paint, numeric gates, three.js and Unity renders, and an independent critic loop.",
+  "owner": {
+    "name": "luccacerfz"
+  },
+  "plugins": [
+    {
+      "name": "code-built-character",
+      "source": "./plugins/code-built-character",
+      "description": "One skill, with a runnable kit and an original example character, for building a stylized character entirely in code and measuring when it is good enough."
+    }
+  ]
+}

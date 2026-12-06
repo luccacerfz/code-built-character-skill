@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #6c6c6d; font: 13px/1.4 system-ui, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  nav { position: fixed; left: 12px; bottom: 12px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  button, select { border: 0; border-radius: 6px; padding: 6px 10px; background: rgba(20,20,22,.72); color: #eee; font: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: #e9e4da; color: #1b1b1d; }
+  #clips, #views { display: flex; gap: 6px; flex-wrap: wrap; }
+  #clips[hidden] { display: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="Studio render of the character. Drag to turn, scroll to zoom."></canvas>
+<nav aria-label="Views">
+  <span id="views">
+    <button data-view="ref">3/4 front + back</button>
+    <button data-view="front">Front</button>
+    <button data-view="side">Side</button>
+    <button data-view="back">Back</button>
+    <button data-view="turn">Turnaround</button>
+    <button data-view="three">3/4</button>
+    <button data-view="face">Face</button>
+  </span>
+  <button id="clay">Clay</button>
+  <button id="ao">Ambient occlusion</button>
+  <select id="tone" aria-label="Tone mapping">
+    <option value="neutral">Tone: Neutral</option>
+    <option value="agx">Tone: AgX</option>
+    <option value="aces">Tone: ACES</option>
+  </select>
+  <button id="play">&#9654; Play clips</button>
+  <button id="spin">Spin</button>
+  <span id="clips" hidden></span>
+</nav>
+<script type="module" src="./studio.js"></script>
+</body>
+</html>
