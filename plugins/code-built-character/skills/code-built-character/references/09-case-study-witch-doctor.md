@@ -11,9 +11,12 @@ game. The reference was an artwork page showing the figure in-game, posed, as co
 goal the owner set: "very close in art, texture and 3D", with a critic score of 8.5 as the bar.
 
 **Credit.** The reference artwork is "Witch Doctor" by Angelo Buenaseda (concept David Sladek, poses Mustazar Essa)
-for *Warcraft Rumble*, Blizzard Entertainment, as shown on ArtStation. The page was observed in a browser only. Nothing
-was downloaded, traced, projected or sent to an image-to-3D tool, and the page carries a NoAI tag, which the study
-respected. This repository publishes the technique that the study produced. It does not publish the model.
+for *Warcraft Rumble*, Blizzard Entertainment, as shown on ArtStation. The page carries a NoAI tag. It was looked at in
+a browser by an AI assistant, which measured and described it, and the browser pane kept its own screenshots of the
+page. No image file was downloaded, and nothing was traced, projected or sent to an image-to-3D tool. That is not the
+same as respecting the tag: an assistant looking at the artwork is the kind of use the tag asks against. An earlier
+version of this file said the study "respected" it, which was wrong. This repository publishes the technique that the
+study produced. It does not publish the model.
 
 ## Why a code pipeline
 

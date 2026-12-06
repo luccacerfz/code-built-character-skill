@@ -12,7 +12,11 @@ are not part of this repository.
 
 - Reference artwork: "Witch Doctor" by Angelo Buenaseda, concept by David Sladek, poses by Mustazar Essa, for
   *Warcraft Rumble* (Blizzard Entertainment), as shown on ArtStation. The page carries a NoAI tag.
-- The page was observed in a browser only. Nothing was downloaded, traced, projected or sent to an image-to-3D tool.
+- The page was looked at in a browser by an AI assistant (Claude), which measured and described the artwork; the
+  browser pane kept its own screenshots of the page on the author's machine. No image file was downloaded from the page,
+  and nothing was traced, projected or sent to an image-to-3D tool. A NoAI tag asks that the work stay out of AI
+  tooling, and an assistant looking at it sits in tension with that request: this file used to say the study
+  "respected" the tag, which was not accurate.
 - Warcraft and Warcraft Rumble are trademarks of Blizzard Entertainment. This project is not affiliated with or endorsed
   by Blizzard or by the artists.
 
