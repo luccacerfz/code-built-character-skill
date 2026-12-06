@@ -125,4 +125,5 @@ Each rule has a reason and a number from the Witch Doctor study. Follow them in 
 - `references/09-case-study-witch-doctor.md` — the study this method came from: rounds, scores, incidents, limits
 - `references/11-witch-doctor-step-by-step.md` — how the Witch Doctor was made, step by step, with the file and function of each step
 - `references/10-pitfalls.md` — a flat list of mistakes with their cause and fix
+- `references/12-polish-rounds.md` — the playbook for the rounds after the first build: what to change in each, in order (masses, form, paint by mass, marks, face and hands, light), with the measured lesson that the gap to a better character was form, not colour
 - `templates/` — observation checklist, critic brief, `loop.json` state file
