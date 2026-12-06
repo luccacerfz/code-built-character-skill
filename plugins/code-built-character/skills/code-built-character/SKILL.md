@@ -1,6 +1,6 @@
 ---
 name: code-built-character
-description: Build a stylized, rigged, fully animated 3D character from code, with no sculpting and no AI-generated mesh. Signed distance fields become a closed mesh, Blender 4.5 headless adds a Rigify rig and baked clips, a numpy pass paints the texture, numeric gates fail the build on broken geometry or motion, and the result is shown in three.js and Unity 6 URP and scored by an independent critic loop. Starts from a reference set (front, side and back views, plus a colour image) and ships a runnable kit with an original example character (Sprout) and a large fan-study character (the Witch Doctor) with a step-by-step guide. Use when the user wants to make or polish a game-ready mini or figurine in a studied style, needs a repeatable character pipeline with measurable exit gates, or asks how the Witch Doctor fan study was made. Not for photoreal humans, high-res sculpts, or characters that must come from an image-to-3D service.
+description: Build a stylized, rigged, fully animated 3D character from code, with no sculpting and no AI-generated mesh. Signed distance fields become a closed mesh, Blender 4.4 or newer, headless, adds a Rigify rig and baked clips, a numpy pass paints the texture, numeric gates fail the build on broken geometry or motion, and the result is shown in three.js and Unity 6 URP and scored by an independent critic loop. Starts from a reference set (front, side and back views, plus a colour image) and ships a runnable kit with an original example character (Sprout) and a large fan-study character (the Witch Doctor) with a step-by-step guide. Use when the user wants to make or polish a game-ready mini or figurine in a studied style, needs a repeatable character pipeline with measurable exit gates, or asks how the Witch Doctor fan study was made. Not for photoreal humans, high-res sculpts, or characters that must come from an image-to-3D service.
 ---
 
 # Code-built character
@@ -48,11 +48,13 @@ things" into "the score went from 5.5 to 6.6".
 
 ## Quick start
 
-Requirements: **Blender 4.5 LTS** (Rigify and the glTF/FBX exporters ship with it), Node 18 or newer, and optionally
-Unity 6 (6000.x with the Universal Render Pipeline) for stage 7. Python needs nothing beyond Blender's bundled numpy.
-Blender 5 is not supported yet: the animation baking writes `Action.fcurves`, which 5.0 removed, and the build stops with
-a message when it finds Blender 5. `build.sh` prefers a 4.5 install (`~/Applications/Blender*4.5*.app` or
-`/Applications/Blender*4.5*.app`) over the one on the PATH; set `BLENDER=/path/to/Blender` to choose.
+Requirements: **Blender 4.4 or newer** (Rigify and the glTF/FBX exporters ship with it; tested on 4.5.12 LTS and
+5.2.2 LTS), Node 18 or newer, and optionally Unity 6 (6000.x with the Universal Render Pipeline) for stage 7. Python
+needs nothing beyond Blender's bundled numpy. The animation baking writes layered actions (layer, strip, slot,
+channelbag), the API that Blender 4.4 introduced and 5.0 made the only one; older Blenders stop with a message.
+`build.sh` uses `BLENDER=/path/to/Blender` if you set it, then the `blender` on the PATH, then any `Blender*.app` in
+`/Applications` or `~/Applications`. The same character builds on both tested versions and passes the same gates, but
+the UV packing differs between versions, so textures and GLB are equivalent and not byte-identical.
 
 Work in your own copy of the kit. A marketplace install puts the skill in a cache folder that is replaced on every
 update, so anything you build or author there can be lost. Copy `kit/` (the folder next to this file) into your project
@@ -136,7 +138,7 @@ Each rule has a reason and a number from the Witch Doctor study. Follow them in 
 - Painted texture is the weakest row (4.0 → 5.0 → 5.8). Hand-painted brush variation and hue shifts inside a mass are
   not something a procedural bake gives you for free.
 - The kit has no automated visual evals, only numeric gates. The critic loop needs a person or an independent agent.
-- Blender 4.5 LTS only for now (see Quick start). Unity 6 needs a signed-in editor, and its first run imports the
+- Blender 4.4 or newer (see Quick start); results are equivalent across versions, not byte-identical. Unity 6 needs a signed-in editor, and its first run imports the
   project for several minutes.
 - The example character is deliberately simple. Humanoid characters with hands, faces and clothing take far more
   parts and far more rounds than Sprout.

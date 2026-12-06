@@ -335,7 +335,7 @@ soft waves, not deep creases; the hands read as parallel bands; and the paint is
 
 ## Step 15 · What it cost
 
-Measured on the kit build of the source in this repository (Blender 4.5.12, macOS):
+Measured on the kit build of the source in this repository (Blender 4.5.12, macOS; the same build also passes every gate on Blender 5.2.2 LTS, in about the same time (10 min 24 s against 10 min 20 s on 4.5.12)):
 
 | What | Value |
 |---|---|

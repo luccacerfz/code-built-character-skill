@@ -17,9 +17,10 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-if bpy.app.version >= (5, 0, 0):
-    raise SystemExit("Blender 4.x is required, this is %s: the animation baking writes Action.fcurves, which Blender 5 "
-                     "removed. Install Blender 4.5 LTS and point BLENDER at it." % bpy.app.version_string)
+if bpy.app.version < (4, 4, 0):
+    raise SystemExit("Blender 4.4 or newer is required, this is %s: the animation baking writes layered actions "
+                     "(slots, layers, channelbags), which older versions do not have. Install Blender 4.5 LTS or "
+                     "newer and point BLENDER at it." % bpy.app.version_string)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT + "/lib", ROOT + "/chars"]
@@ -903,12 +904,19 @@ def channels(sk, poses, bones):
 
 
 def write_action(name, data, first=0):
+    """One action with one layer, one keyframe strip and one slot: the layered-action API of Blender 4.4 and newer
+    (Blender 5 removed the old Action.fcurves, so the curves live in the strip's channelbag)."""
     act = bpy.data.actions.new(name)
     act.use_fake_user = True
+    slot = act.slots.new(id_type="OBJECT", name="Armature")
+    strip = act.layers.new("Layer").strips.new(type="KEYFRAME")
+    bag = strip.channelbag(slot, ensure=True)
     for b, (loc, quat, sca) in data.items():
+        group = bag.groups.new(b)                        # fcurves.new(group_name=) exists only from Blender 5
         for prop, arr in (("location", loc), ("rotation_quaternion", quat), ("scale", sca)):
             for i in range(arr.shape[1]):
-                fc = act.fcurves.new('pose.bones["%s"].%s' % (b, prop), index=i, action_group=b)
+                fc = bag.fcurves.new('pose.bones["%s"].%s' % (b, prop), index=i)
+                fc.group = group
                 n = len(arr)
                 fc.keyframe_points.add(n)
                 co = np.stack([np.arange(n) + first, arr[:, i]], 1).astype(np.float32).ravel()

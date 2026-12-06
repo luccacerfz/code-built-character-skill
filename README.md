@@ -51,8 +51,8 @@ installed plugin lives in a cache that is replaced on update.
 
 ## Requirements
 
-- **Blender 4.5 LTS.** Rigify and the glTF/FBX exporters ship with it. Blender 5 is not supported yet (the animation
-  baking writes `Action.fcurves`, which 5.0 removed); the build stops with a message if it finds it.
+- **Blender 4.4 or newer.** Rigify and the glTF/FBX exporters ship with it. Sprout and the Witch Doctor were each built
+  on 4.5.12 LTS and on 5.2.2 LTS and pass every gate on both. The animation baking uses layered actions, so anything older than 4.4 stops with a message.
 - **Node 18 or newer**, for the studio page and the verifier (`npm install` pulls three.js).
 - **Unity 6** (6000.x, Universal Render Pipeline), optional, for the Unity stage.
 - macOS is what it was built and tested on. Nothing in the Python or JavaScript is macOS-specific; `unity.sh` and
