@@ -16,9 +16,11 @@ broken geometry or motion, and the result is shown in three.js and in Unity and 
 <p align="center"><sub>The same studio's turnaround sheet: true front, side and back, to hold against a reference plate.</sub></p>
 
 The picture is **Sprout**, an original example character that ships with the kit. It exercises every stage and
-builds end to end in about 30 seconds. The method came out of a long private study of a game-miniature artwork; the
-[case study](plugins/code-built-character/skills/code-built-character/references/09-case-study-witch-doctor.md) tells
-what happened, with numbers and with the mistakes. This repository does not contain that study's model.
+builds end to end in about 30 seconds. The method came out of a long study of a game-miniature artwork, and the kit
+also carries that study's character: a **Witch Doctor** fan study, with a
+[step-by-step guide](plugins/code-built-character/skills/code-built-character/references/11-witch-doctor-step-by-step.md)
+to how it was made and a [case study](plugins/code-built-character/skills/code-built-character/references/09-case-study-witch-doctor.md)
+with the scores, the numbers and the mistakes. Read [About the Witch Doctor](#about-the-witch-doctor) before you reuse it.
 
 ## What is in here
 
@@ -30,6 +32,7 @@ plugins/code-built-character/skills/code-built-character/
 └── kit/                     the runnable pipeline
     ├── lib/                 SDF meshing, rig, animation, paint, probes, export (Python, run inside Blender)
     ├── chars/sprout.py      the original example: read it as the template for a new character
+    ├── chars/witchdoctor.py, wd_model.py, wd_fx.py     the large example: a fan study of a game character
     ├── tools/               verify.mjs (the gates), solids.mjs, serve.mjs
     ├── web/                 the three.js studio page and the animator
     └── unity/               a Unity 6 URP studio that builds its own scene and renders stills
@@ -61,6 +64,7 @@ installed plugin lives in a cache that is replaced on update.
 cd plugins/code-built-character/skills/code-built-character/kit      # in a clone of this repository
 npm install
 ./build.sh                    # builds Sprout: model, rig, paint, clips, export, then all gates
+./build.sh witchdoctor        # the large example: minutes, not seconds (see the step-by-step guide)
 node tools/serve.mjs          # http://localhost:8100: the studio page
 ./unity.sh                    # optional: Unity stills into review/unity/
 ```
@@ -90,12 +94,35 @@ docstring at its top; `SKILL.md` has the details and the commands for quick pass
 - The gates are numeric. There are no automated visual evals; the critic loop needs a person or an independent agent.
 - The example is a simple creature. A humanoid with hands, a face and clothing takes many more parts and rounds.
 
-## What this repository does not contain
+## About the Witch Doctor
 
-The study this method came from reproduced a published artwork for private learning. That model, its proportions and
-colour tables, its notes and its renders are **not** here and are not meant to be published: the artwork's page carries a
-NoAI tag. The skill teaches the technique and shows it on an original character. See [CREDITS.md](CREDITS.md).
+<p align="center">
+  <img src="docs/images/witchdoctor-three.jpg" alt="The Witch Doctor fan study in the three.js studio" width="49%">
+  <img src="docs/images/witchdoctor-unity.jpg" alt="The Witch Doctor fan study in the Unity 6 URP studio" width="49%">
+</p>
+<p align="center"><sub>The fan study, built by this kit: three.js (left) and Unity 6 URP (right). Round 5 source, never scored.</sub></p>
+
+`kit/chars/witchdoctor.py`, `wd_model.py` and `wd_fx.py` are a hand-built interpretation of the Witch Doctor from
+*Warcraft Rumble*. The character, its name and its design belong to Blizzard Entertainment. The reference artwork is by
+Angelo Buenaseda (concept David Sladek, poses Mustazar Essa), as shown on ArtStation. This project is not affiliated
+with or endorsed by Blizzard or by the artists.
+
+- **It was looked at by an AI assistant.** The artwork's page carries a NoAI tag. The study was done with Claude looking at
+  the page in a browser, and the browser pane kept its own screenshots. No image was downloaded, traced, projected or
+  sent to an image-to-3D tool, but the tag asks that the work stay out of AI tooling, and this is not that.
+  An earlier version of these docs said the tag was "respected"; that was wrong, and [CREDITS.md](CREDITS.md) says so.
+- **It is the author's exception, not a precedent.** The skill's own advice (rule 2 in `SKILL.md`, and
+  `references/01-study-a-reference.md`) is to keep a study of someone else's design private and to publish the
+  technique with an original character. Here the author chose to publish the study as a worked example. If you want to
+  ship a character, make an original one; Sprout is the template.
+- **The licence covers the code, not the character.** The MIT licence below applies to the code in this repository. It
+  gives no rights in Blizzard's character, name or designs. The model is a fan study: not for sale, not for use in a game.
+- **It is not finished.** The best scored round was 6.6 out of a target of 8.5, and the last round (the source here) was
+  built and gated but never scored. The proportions and colours in the source are readings of the picture, made with an AI
+  assistant (they are by eye, to about 15 %, and not a measurement of anyone's files), and the comments in the source
+  carry the measured values.
 
 ## License
 
-[MIT](LICENSE). The kit installs three.js (MIT) through npm. Blender, Rigify and Unity are not redistributed.
+[MIT](LICENSE), for the code. It does not cover Blizzard's Witch Doctor character, name or designs (see above). The kit
+installs three.js (MIT) through npm. Blender, Rigify and Unity are not redistributed.

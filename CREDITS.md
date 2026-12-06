@@ -7,8 +7,11 @@ animation was used.
 
 ## The study this method came from
 
-The pipeline was developed during a private study of a game-miniature artwork. The study's own model, notes and renders
-are not part of this repository.
+The pipeline was developed during a study of a game-miniature artwork. The study's character, the Witch Doctor, is in
+this repository as `kit/chars/witchdoctor.py`, `wd_model.py` and `wd_fx.py`, with a step-by-step guide
+(`references/11-witch-doctor-step-by-step.md`) and renders made by the kit's own studios. The study's private notes (its
+reference checklist, the critics' lists and the images the browser kept) are not part of this repository. Publishing the
+model is the author's decision and an exception to the skill's own advice; it is not a precedent.
 
 - Reference artwork: "Witch Doctor" by Angelo Buenaseda, concept by David Sladek, poses by Mustazar Essa, for
   *Warcraft Rumble* (Blizzard Entertainment), as shown on ArtStation. The page carries a NoAI tag.

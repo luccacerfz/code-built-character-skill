@@ -24,6 +24,7 @@
 **/__pycache__/
 *.pyc
 .DS_Store
-# Private study notes: reference observations and renders of someone else's work never belong in this repo
+# Private study notes: reference checklists, critics' lists and saved screenshots of someone else's work stay out of
+# this repo (the only renders committed are the kit's own studio stills in docs/images)
 studies/
 **/reference.md

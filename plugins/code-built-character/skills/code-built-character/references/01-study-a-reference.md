@@ -46,7 +46,10 @@ hold in yours.
   study stays private. Do not publish the replica, its proportions table, its colour table or its renders.
 - **Publish the technique, not the replica.** The method in this skill is publishable. A model built to match one
   artist's design is not, even when it is hand-built. When you want to ship a character, design an original one
-  with the same method (the kit's `Sprout` is one).
+  with the same method (the kit's `Sprout` is one). This repository's own Witch Doctor is the author's exception: a
+  fan study published as a worked example, with the credits and the NoAI tag stated in `CREDITS.md` and an honest
+  account of how the artwork was looked at. The risks are real (a rights holder can ask for it to come down, and a
+  published copy is forked and cached), so do not read it as permission.
 - **Credit what you studied.** Name the artists and the source in your own notes and in `CREDITS.md` when a
   public repo mentions the study.
 - **Keep the study folder out of version control.** Put the reference notes, scores and renders of a study in a

@@ -8,7 +8,7 @@
     {
       "name": "code-built-character",
       "source": "./plugins/code-built-character",
-      "description": "One skill, with a runnable kit and an original example character, for building a stylized character entirely in code and measuring when it is good enough."
+      "description": "One skill, with a runnable kit, an original example character and a step-by-step fan study, for building a stylized character entirely in code and measuring when it is good enough."
     }
   ]
 }

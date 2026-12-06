@@ -1,6 +1,6 @@
 ---
 name: code-built-character
-description: Build a stylized, rigged, fully animated 3D character from code, with no sculpting and no AI-generated mesh. Signed distance fields become a closed mesh, Blender 4.5 headless adds a Rigify rig and baked clips, a numpy pass paints the texture, numeric gates fail the build on broken geometry or motion, and the result is shown in three.js and Unity 6 URP and scored by an independent critic loop. Starts from a reference set (front, side and back views, plus a colour image) and ships a runnable kit with an original example character (Sprout). Use when the user wants to make or polish a game-ready mini or figurine in a studied style, needs a repeatable character pipeline with measurable exit gates, or asks how the Witch Doctor fan study was made. Not for photoreal humans, high-res sculpts, or characters that must come from an image-to-3D service.
+description: Build a stylized, rigged, fully animated 3D character from code, with no sculpting and no AI-generated mesh. Signed distance fields become a closed mesh, Blender 4.5 headless adds a Rigify rig and baked clips, a numpy pass paints the texture, numeric gates fail the build on broken geometry or motion, and the result is shown in three.js and Unity 6 URP and scored by an independent critic loop. Starts from a reference set (front, side and back views, plus a colour image) and ships a runnable kit with an original example character (Sprout) and a large fan-study character (the Witch Doctor) with a step-by-step guide. Use when the user wants to make or polish a game-ready mini or figurine in a studied style, needs a repeatable character pipeline with measurable exit gates, or asks how the Witch Doctor fan study was made. Not for photoreal humans, high-res sculpts, or characters that must come from an image-to-3D service.
 ---
 
 # Code-built character
@@ -63,6 +63,7 @@ cp -R <folder containing this SKILL.md>/kit ./character-kit
 cd character-kit
 npm install                     # three.js, for the studio page and the verifier
 ./build.sh                      # builds sprout (set BLENDER=/path/to/blender if it is not on the PATH)
+./build.sh witchdoctor          # the large example character: minutes, and the guide in references/11
 node tools/serve.mjs            # http://localhost:8100 opens the studio page
 ```
 
@@ -73,14 +74,14 @@ To make a new character:
 
 ```bash
 cp chars/sprout.py chars/mychar.py     # edit ID, HEIGHT, BONES, parts(), clips() ... see the docstring
-QUICK=1 ./build.sh mychar              # 256 px textures, coarser probe sampling: a rough pass (a big gain on large characters)
+QUICK=1 ./build.sh mychar              # 256 px textures, coarser probe sampling: a rough pass (it saved 20 % on the Witch Doctor: 8 of 10 minutes)
 ./build.sh mychar                      # the full build and the gates
 open "http://localhost:8100/web/studio.html?id=mychar&view=turn"     # front / side / back sheet
 ./unity.sh mychar                      # optional: Unity 6 studio stills into review/unity/
 ```
 
 `FAST=1 ./build.sh mychar` stops after the animation and the probes: no paint, no export, nothing saved, and the
-verifier is skipped. Use it while you tune clips; `FAST=hop,hit` limits the probes to those clips and logs each
+verifier is skipped (the Witch Doctor takes 3 minutes this way, against 10 for the full build). Use it while you tune clips; `FAST=hop,hit` limits the probes to those clips and logs each
 crossing. The character module contract is documented at the top of `chars/sprout.py`.
 
 ## Operating rules
@@ -92,11 +93,13 @@ Each rule has a reason and a number from the Witch Doctor study. Follow them in 
    depths from the side. A shape you only "feel" will drift by 20 % or more. Template:
    `templates/observation-checklist.md`.
 2. **Keep the reference private and original work original.** Observe in a browser; do not download, trace,
-   project, or feed it to an image-to-3D tool. Respect NoAI tags. Publish the technique, not a replica.
+   project, or feed it to an image-to-3D tool. Respect NoAI tags. Publish the technique, not a replica. (This kit's
+   own Witch Doctor is the author's exception to the last two sentences: a fan study the author chose to publish, with
+   the credits and the NoAI tag stated in `CREDITS.md`. It is not a precedent for yours.)
 3. **Few big masses first.** Silhouette and proportion carry 25 % of the score, part shapes another 25 %. Do not
    paint or rig a body whose silhouette a critic has not accepted.
 4. **Pick the voxel step `h` from the smallest feature you want to read.** On a 1.5 m character 4–9 mm worked;
-   halving `h` roughly doubles triangles and memory (a 62k-triangle staff became 141k at h/1.5, 151 MB).
+   triangles grow as 1/h² and memory with them (a 62k-triangle staff became 141k at h/1.5, 151 MB, and 251k at h/2, 352 MB).
 5. **Soft shapes by surface nets, hard shapes by dual contouring, and never mix the two on one part.** Dual
    contouring leaves a stair-step row along every diagonal of a block; use surface nets where a block must look
    carved.
@@ -149,5 +152,6 @@ Each rule has a reason and a number from the Witch Doctor study. Follow them in 
 - `references/07-render-in-unity.md` — URP scene from nothing, shaders, supersampling, headless run
 - `references/08-critic-loop.md` — rubric, critic brief, plateau rule, how to verify a critic's claims
 - `references/09-case-study-witch-doctor.md` — the study this method came from: rounds, scores, incidents, limits
+- `references/11-witch-doctor-step-by-step.md` — how the Witch Doctor was made, step by step, with the file and function of each step
 - `references/10-pitfalls.md` — a flat list of mistakes with their cause and fix
 - `templates/` — observation checklist, critic brief, `loop.json` state file

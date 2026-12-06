@@ -62,6 +62,6 @@ A flat list. Each entry: symptom, cause, fix. Most were real, from the study or 
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| You are about to publish a replica | The study reproduces someone's design | Publish the technique and an original example only; keep the study private |
+| You are about to publish a replica | The study reproduces someone's design | Publish the technique and an original example only; keep the study private. (This repo's Witch Doctor is the author's exception, not a precedent: see `CREDITS.md`) |
 | The reference page says NoAI | The artist's terms | Study privately; no image-to-3D, no training, no upload |
 | Personal paths and names in a public repo | Notes copied from a working folder | Grep for `/Users/`, your name and your email before the first push |

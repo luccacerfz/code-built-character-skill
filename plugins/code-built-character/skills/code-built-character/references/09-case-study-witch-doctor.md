@@ -1,14 +1,15 @@
 # 09 · Case study: the Witch Doctor study
 
-This method came out of one private study. This file tells what happened, in order, with numbers. It does not
-contain the study's model, its proportions, its colour tables or its renders: those describe someone else's design
-and stay private.
+This method came out of one study. This file tells what happened, in order, with numbers. The study's character is in
+`kit/chars/` and `11-witch-doctor-step-by-step.md` walks through how it was made; this file is the short account of the
+rounds, the scores and the mistakes. The study's private notes, which describe someone else's design in detail (its
+reference checklist and the critics' lists), are not in the repository.
 
 ## What it was
 
-A hand-built interpretation of a game miniature, for study and testing only, never published and never used in a
-game. The reference was an artwork page showing the figure in-game, posed, as concept art and as a clay sculpt. The
-goal the owner set: "very close in art, texture and 3D", with a critic score of 8.5 as the bar.
+A hand-built interpretation of a game miniature, made for study and testing and never used in a game. It was kept
+private while it was built and published afterwards as a worked example. The reference was an artwork page showing
+the figure in-game, posed, as concept art and as a clay sculpt. The goal the owner set: "very close in art, texture and 3D", with a critic score of 8.5 as the bar.
 
 **Credit.** The reference artwork is "Witch Doctor" by Angelo Buenaseda (concept David Sladek, poses Mustazar Essa)
 for *Warcraft Rumble*, Blizzard Entertainment, as shown on ArtStation. The page carries a NoAI tag. It was looked at in
@@ -16,7 +17,7 @@ a browser by an AI assistant, which measured and described it, and the browser p
 page. No image file was downloaded, and nothing was traced, projected or sent to an image-to-3D tool. That is not the
 same as respecting the tag: an assistant looking at the artwork is the kind of use the tag asks against. An earlier
 version of this file said the study "respected" it, which was wrong. This repository publishes the technique that the
-study produced. It does not publish the model.
+study produced and, as an exception the author chose, the character itself: see `CREDITS.md`.
 
 ## Why a code pipeline
 
