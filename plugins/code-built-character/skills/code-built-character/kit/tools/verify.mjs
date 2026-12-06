@@ -1,6 +1,6 @@
 // Checks every exported character in three.js against what Blender evaluated, and drives the very
 // Animator the viewer uses to make sure no transition ever pops.
-//   node tools/verify.mjs [id...]      (default: sprout)
+//   node tools/verify.mjs [id...]      (default: witchdoctor)
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as THREE from 'three';
@@ -10,7 +10,7 @@ import { solidReport } from './solids.mjs';
 
 globalThis.self = globalThis;
 const root = fileURLToPath(new URL('..', import.meta.url));
-const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['sprout'];
+const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['witchdoctor'];
 const failures = [];
 const check = (ok, text) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${text}`); if (!ok) failures.push(text); };
 

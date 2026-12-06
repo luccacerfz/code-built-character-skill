@@ -41,7 +41,7 @@ public static class CharacterStudio
             PlayerSettings.colorSpace = ColorSpace.Linear;
             ShaderUtil.allowAsyncCompilation = false;            // never photograph a placeholder shader
             Directory.CreateDirectory(Application.dataPath + "/Study/textures");
-            var source = Root + "/out/" + Arg("-character", "sprout");
+            var source = Root + "/out/" + Arg("-character", "witchdoctor");
             manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText(Directory.GetFiles(source, "*.json").First()));
             scale = manifest.height_m > 0 ? manifest.height_m / 1.5f : 1f;
             Pipeline();

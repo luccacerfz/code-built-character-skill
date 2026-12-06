@@ -5,9 +5,9 @@ real shader, with real shadows?* The kit builds a Unity 6 project that contains 
 imports the FBX and the textures, builds a render pipeline, lights a sweep, renders stills and quits.
 
 ```bash
-./build.sh sprout           # the FBX and textures must exist in out/sprout
-./unity.sh sprout           # opens the editor, renders, writes review/unity/*.png and unity/report.txt
-UNITY=/Applications/Unity/Hub/Editor/6000.x.y/Unity.app ./unity.sh sprout     # pick an editor
+./build.sh           # the FBX and textures must exist in out/witchdoctor
+./unity.sh           # opens the editor, renders, writes review/unity/*.png and unity/report.txt
+UNITY=/Applications/Unity/Hub/Editor/6000.x.y/Unity.app ./unity.sh     # pick an editor
 ```
 
 Requirements: Unity 6 (6000.x) with the Universal Render Pipeline (the project's `Packages/manifest.json` asks for

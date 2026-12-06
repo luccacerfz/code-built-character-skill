@@ -1,8 +1,4 @@
-"""Witch Doctor fan study: joints, bones and every solid piece, built in code.
-
-A hand-made interpretation of Blizzard's Witch Doctor (Warcraft Rumble), made as a fan study. The proportions, paint,
-carvings and shapes are written by hand in code; no image was traced, projected or extracted. The design belongs to
-Blizzard: see CREDITS.md.
+"""Joints, bones and geometry for a model inspired by the Witch Doctor from Warcraft Rumble.
 
 Character space: +X = the character's left, -Y = front, +Z = up, metres. Every non-effect Part carries a
 material region and a painted tone (base, shadow and lit colour); the texture paint lives in lib/build.py.

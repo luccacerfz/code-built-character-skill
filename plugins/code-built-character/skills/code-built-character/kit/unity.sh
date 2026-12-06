@@ -1,9 +1,9 @@
 #!/bin/zsh
 # Unity (URP) studio stills of a built character. Opens the editor, imports out/<character>/*.fbx, renders into
 # review/unity/ and quits. Run after ./build.sh. The report lands in unity/report.txt.
-#   ./unity.sh [character]        (default: sprout)      UNITY=/path/to/Unity.app to pick an editor
+#   ./unity.sh [character]        (default: witchdoctor)      UNITY=/path/to/Unity.app to pick an editor
 cd "${0:A:h}"
-ID=${1:-sprout}
+ID=${1:-witchdoctor}
 U=${UNITY:-$(ls -d /Applications/Unity/Hub/Editor/6000.*/Unity.app 2>/dev/null | sort | tail -1)}
 [ -d "$U" ] || { echo "Unity 6 (URP 17) not found: set UNITY=/path/to/Unity.app"; exit 1; }
 rm -f unity/report.txt

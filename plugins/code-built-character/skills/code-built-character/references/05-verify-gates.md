@@ -30,8 +30,7 @@ Run `./build.sh <id>` for both. It prints the round-trip numbers, then the verif
 | **FBX round trip** | worst vertex < **4 mm** | An engine import reproduces the animation |
 | Non-finite vertex in the re-imported FBX | none | A NaN introduced by a degenerate bone |
 
-The numeric round trips run on a sample of frames of every clip (about seven per clip plus the last). On the example
-the Rigify round trip is 0.000 mm and the FBX round trip 0.007 mm.
+The numeric round trips run on a sample of frames of every clip (about seven per clip plus the last). The Witch Doctor measured 0.002 mm for both the Rigify and FBX round trips.
 
 ## Probes (per clip, in the build log)
 
@@ -62,8 +61,7 @@ loops, start and end versus home, planted-foot slide and part crossings. See `03
 | 17 | FBX re-imported: worst vertex | < 4 mm | The engine file plays the same motion |
 | 18 | LOD1 solids measured and outward | positive volume on every piece of 200+ triangles | The decimated mesh did not invert |
 
-Checks 12 to 16 only run for the clips a character has. A character with only `idle`, `hop` and `hit` runs the
-generic ones and skips the `attack`/`death`/`deploy` cases.
+The Witch Doctor includes the attack, hit, death and deploy clips used by transition checks 12 to 16.
 
 ## The gate that earned its place: signed volume
 

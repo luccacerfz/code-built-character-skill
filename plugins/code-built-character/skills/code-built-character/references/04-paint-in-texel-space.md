@@ -139,7 +139,7 @@ easiest way to add noise.
 | `<ID>_<Mesh>_region.png` | Region id × 16 / 255 | Per-region roughness and metalness in the shaders |
 | `<ID>_<Mesh>_emissive.png` | Colour × glow | Only when a part has glow; listed in the manifest |
 
-`TEX` in the character file sets the size per mesh (1024 for the example body, 2048 in the study). `QUICK=1` caps
+`TEX` in the character file sets the size per mesh (2048 for the Witch Doctor’s body, gear, hair and staff). `QUICK=1` caps
 every map at 256 px so a rough pass is fast.
 
 ## When the paint looks wrong
@@ -154,12 +154,6 @@ every map at 256 px so a rough pass is fast.
 | Colour in Unity blotchy where three.js is clean | A stale `_emissive.png` from an earlier model | Read emissive maps from the manifest (see `07`) |
 | Colour too yellow or too blue in the render | You compared with your eye | Sample the render's pixels (see `06`) |
 
-## Sources
+## Further reading
 
-- Blizzard's own write-up on making a miniature names a readable silhouette, one or two big colour breaks and a
-  limited palette: <https://news.blizzard.com/en-gb/article/23899627/inside-warcraft-rumble-creating-a-mini>
-- A hand-painted texture guide that layers base colour, occlusion, curvature edge highlights, deep shadow and
-  painted light: <https://80.lv/articles/001agt-hand-painted-texture-guide-from-vsquad/>
-
-The first is a statement about a studio's practice; the numbers in this file are measurements from the study, not
-from either article.
+VSQUAD describes how to layer base colour, occlusion, curvature highlights and painted light. The crease and rim targets above were measured on the Witch Doctor. [Hand-painted texture guide](https://80.lv/articles/001agt-hand-painted-texture-guide-from-vsquad/)

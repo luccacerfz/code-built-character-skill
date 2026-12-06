@@ -37,23 +37,9 @@ copies the user supplies in a study folder that is not committed (`studies/<id>/
 
 ## What you may do with a reference
 
-A reference is something you study, not something you copy. These rules held in the Witch Doctor study and should
-hold in yours.
-
-- **Observe, do not extract.** Look at the page in a browser. Do not download the images, trace over them, project
-  them onto geometry, run them through an image-to-3D tool, or upload them anywhere.
-- **Respect the artist's terms.** If the page carries a NoAI tag or a licence that forbids derivative use, your
-  study stays private. Do not publish the replica, its proportions table, its colour table or its renders.
-- **Publish the technique, not the replica.** The method in this skill is publishable. A model built to match one
-  artist's design is not, even when it is hand-built. When you want to ship a character, design an original one
-  with the same method (the kit's `Sprout` is one). This repository's own Witch Doctor is the author's exception: a
-  fan study published as a worked example, with the credits and the NoAI tag stated in `CREDITS.md` and an honest
-  account of how the artwork was looked at. The risks are real (a rights holder can ask for it to come down, and a
-  published copy is forked and cached), so do not read it as permission.
-- **Credit what you studied.** Name the artists and the source in your own notes and in `CREDITS.md` when a
-  public repo mentions the study.
-- **Keep the study folder out of version control.** Put the reference notes, scores and renders of a study in a
-  folder that your `.gitignore` excludes.
+Use reference views you have permission to study. Keep observations and measurements in the study folder.
+Record the source, the camera angle and any terms that apply. For the supplied Witch Doctor, use the
+front, side and back renders from the studio to compare your changes at a consistent scale.
 
 ## Which image governs what
 
@@ -89,7 +75,7 @@ Fill `templates/observation-checklist.md`. It has these sections:
    roughness and metalness in the studio.
 5. **Light.** Direction of the key, temperature, how soft the shadow edge is, whether there is a rim.
 6. **Shape language.** Rounded or faceted, symmetric or not, where the chunky parts are. Say it in words a
-   critic can check: "the satchel is a hard-edged box on a soft body".
+   critic can check: "the two long bones form a V across the back".
 7. **Secondary detail.** A list with a priority. Details are what separate 5.5 from 6.5 in the critic's score, but
    only after the big shapes are accepted.
 8. **Motion.** Per clip: the key poses, the timing, which parts overlap or trail. Name which of the twelve

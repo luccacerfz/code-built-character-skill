@@ -10,13 +10,13 @@ freedom of a sculpt: you describe a shape instead of pushing it.
 |---|---|
 | `sd_sphere(p, c, r)`, `sd_ellipsoid(p, c, r, R=None)` | Heads, bellies, bulbs. `R` is an optional rotation. |
 | `sd_capsule(p, a, b, ra, rb)` | Limbs, horns, stems, any tapered rod. |
-| `sd_rbox` (in `chars/sprout.py`) | A rounded box, the one hard-edged primitive the example needs. Copy it. |
+| `sd_rbox` (in `chars/wd_model.py`) | Rounded box field for the palms and the knobs on the back bones. |
 | `smin(a, b, k)` | Smooth union. `k` is the blend width in metres. |
 | `np.minimum(a, b)` | Hard union: a real crease. |
 | `sd_union(p, items, k)` | Fold a list of fields with `smin`. |
 
 A blend width of 0.03 to 0.05 m on a 0.5 m character reads as one soft mass. Smaller reads as two masses pressed
-together. Use that deliberately: a belly and a body merged, a satchel flap that stays a separate block.
+together. Use that deliberately: blend neighbouring masses in the torso and keep the belt buckle separate.
 
 ## Meshing: soft or sharp
 
@@ -59,21 +59,19 @@ numbers come from a 1.5 m character, LOD0 (mesh time and peak memory are for the
 
 Triangles scale with 1/h². Paint, UV, AO, probes, export and verify all grow with vertex count and were not
 measured at finer `h`. The whole study stayed under about 520k LOD0 triangles on purpose; LOD1 comes from
-Blender's decimate at `LOD_RATIO` (0.40 in the example).
-
-Scale `h` with the character: the example is 0.52 m tall and uses 5.5 mm for soft masses and 3.5 mm for sharp ones.
+Blender's decimate at `LOD_RATIO` (0.36 for the Witch Doctor).
 
 ## Parts, meshes, groups, regions, tones
 
 A `Part` is one mass with everything the later stages need:
 
 ```python
-Part(v, f, None, weights, mesh="Body", group="satchel", region="leather", tone="satchel")
+Part(v, f, None, "Hips", mesh="Gear", group="belt", region="leather", tone="belt")
 ```
 
 | Field | Meaning |
 |---|---|
-| `mesh` | The Blender object it is merged into. Split by texture budget: the example puts the eyes in `Eyes` (128 px) and the rest in `Body` (1024 px). |
+| `mesh` | The Blender object it is merged into. Split by texture budget: the Witch Doctor uses 256 px for `Eyes` and 2048 px each for `Body`, `Gear`, `Hair` and `Staff`. |
 | `group` | Collision group name used by the probes (`03`). Name groups after what must not touch. |
 | `region` | Material family (a key of `core.REGIONS`). Drives roughness, metalness and the paint's crease depth. |
 | `tone` | A key of `core.TONES` (base, shadow, lit) and `core.CREASE` (the crease colour). Declare both in your character file. |
@@ -82,7 +80,7 @@ Part(v, f, None, weights, mesh="Body", group="satchel", region="leather", tone="
 
 Rules of thumb:
 
-- **One tone per material mass**, not per object: a boot and a satchel share nothing, a hand and a face share skin.
+- **One tone per material mass**, not per object: both hands and the face use the skin palette.
 - **Declare creases as colours, not as black.** A crease is a darker, more saturated version of the shadow colour.
 - **Keep every closed solid closed.** The build reports open and non-manifold edges per mesh; `CLOSED_MESHES` lists the
   meshes that must have zero.

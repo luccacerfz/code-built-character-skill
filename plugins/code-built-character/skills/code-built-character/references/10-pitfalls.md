@@ -1,6 +1,6 @@
 # 10 · Pitfalls
 
-A flat list. Each entry: symptom, cause, fix. Most were real, from the study or from building the example.
+Use the symptoms below to diagnose the Witch Doctor build.
 
 ## Geometry
 
@@ -17,7 +17,7 @@ A flat list. Each entry: symptom, cause, fix. Most were real, from the study or 
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Children shear when the body squashes | A non-leaf bone was scaled | Scale a leaf bone and move the rest by explicit offsets (`FOLLOW`) |
+| Children shear when the body squashes | A non-leaf bone was scaled | Scale a leaf bone and move the rest by explicit offsets (see `HEAD_KIDS` in `witchdoctor.py`) |
 | An arm passes through the torso at some frame | No probe for that pair, or the pair overlaps at rest and is ignored | Add the pair, or probe hands and not arm roots |
 | A foot sinks in a crouch | The leg is not IK to the ankle | `p.ik(thigh, shin, rest_ankle, pole)` and lift the target for a tuck |
 | A bone spins the long way round | Quaternion sign flip between consecutive keys | Gate 6 catches it. Split a very large single-step rotation into two keys |
@@ -62,6 +62,5 @@ A flat list. Each entry: symptom, cause, fix. Most were real, from the study or 
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| You are about to publish a replica | The study reproduces someone's design | Publish the technique and an original example only; keep the study private. (This repo's Witch Doctor is the author's exception, not a precedent: see `CREDITS.md`) |
 | The reference page says NoAI | The artist's terms | Study privately; no image-to-3D, no training, no upload |
 | Personal paths and names in a public repo | Notes copied from a working folder | Grep for `/Users/`, your name and your email before the first push |

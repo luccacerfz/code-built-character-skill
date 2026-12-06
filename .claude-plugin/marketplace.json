@@ -1,6 +1,6 @@
 {
   "name": "code-built-character-skill",
-  "description": "A Claude Code skill and runnable kit for building a rigged, fully animated 3D character from code: SDF modelling, Blender Rigify, numpy-baked paint, numeric gates, three.js and Unity renders, and an independent critic loop.",
+  "description": "Build a 3D miniature inspired by the Witch Doctor from Warcraft Rumble. Includes a kit for Blender 4.4+ and 5.x and a step-by-step guide to modelling, animation, spell effects and rendering.",
   "owner": {
     "name": "luccacerfz"
   },
@@ -8,7 +8,7 @@
     {
       "name": "code-built-character",
       "source": "./plugins/code-built-character",
-      "description": "One skill, with a runnable kit, an original example character and a step-by-step fan study, for building a stylized character entirely in code and measuring when it is good enough."
+      "description": "Build a 3D miniature inspired by the Witch Doctor from Warcraft Rumble. Includes a kit for Blender 4.4+ and 5.x and a step-by-step guide to modelling, animation, spell effects and rendering."
     }
   ]
 }

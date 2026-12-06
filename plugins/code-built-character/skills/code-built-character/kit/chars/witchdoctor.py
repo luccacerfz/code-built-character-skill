@@ -1,6 +1,4 @@
-"""Witch Doctor, a fan study: Blizzard's Warcraft Rumble character, re-interpreted by hand in code (model, rig,
-animation, effects). It is the worked example of this kit's method, built on the same lib as the original example,
-Sprout. The design belongs to Blizzard; see CREDITS.md. Not for sale and not for use in a game."""
+"""Rig, pose, animation and effects for the model inspired by the Witch Doctor from Warcraft Rumble."""
 import math
 
 import numpy as np
@@ -16,19 +14,12 @@ import wd_model as M
 
 ID = "WITCHDOCTOR"
 TITLE = "Witch Doctor"
-TAGLINE = "A fan study: a hand-made interpretation, built in code"
+TAGLINE = "Inspired by the Witch Doctor from Warcraft Rumble"
 HEIGHT = 1.50
 LOD_RATIO = 0.36
 VIEW = dict(dist=4.5, target=0.76, pedestal=1.35, shake=0.8)
 TEX = {"Body": 2048, "Gear": 2048, "Hair": 2048, "Staff": 2048, "Eyes": 256, "Ward": 512}
-CREDITS = [
-    ("Character", "Witch Doctor © Blizzard Entertainment (Warcraft Rumble)"),
-    ("Reference artwork", "Angelo Buenaseda, on ArtStation (the page carries a NoAI tag)"),
-    ("Concept (credited on the page)", "David Sladek"),
-    ("Animation and poses (credited on the page)", "Mustazar Essa"),
-    ("This study", "an interpretation modelled, rigged and animated in code; no image was downloaded, traced or projected"),
-    ("Use", "a fan study that shows the method; not affiliated with Blizzard, not for sale, not for use in a game"),
-]
+CREDITS = [("Inspiration", "Witch Doctor from Warcraft Rumble")]
 SOCKETS = (("socket_staff", "staff"), ("socket_hand_l", "hand.L"))
 
 # What the kit's build and the verifier read from the character module (the study kept these in its own copy of the lib).

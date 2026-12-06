@@ -25,6 +25,6 @@
 *.pyc
 .DS_Store
 # Private study notes: reference checklists, critics' lists and saved screenshots of someone else's work stay out of
-# this repo (the only renders committed are the kit's own studio stills in docs/images)
+# this repo. Published model renders and the animation reel live in docs/.
 studies/
 **/reference.md

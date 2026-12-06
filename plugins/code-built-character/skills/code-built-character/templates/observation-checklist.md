@@ -71,7 +71,7 @@ H = ______ px on plate ______
 - Rounded, faceted, or mixed:
 - Symmetry:
 - Where the chunky parts are:
-- Sentences a critic can check ("the satchel is a hard-edged box on a soft body"):
+- Sentences a critic can check ("the two long bones form a V across the back"):
 
 ## 7 · Secondary detail (priority 1 to 3)
 

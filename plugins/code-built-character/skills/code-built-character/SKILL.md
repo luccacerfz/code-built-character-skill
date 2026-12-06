@@ -1,21 +1,36 @@
 ---
 name: code-built-character
-description: Build a stylized, rigged, fully animated 3D character from code, with no sculpting and no AI-generated mesh. Signed distance fields become a closed mesh, Blender 4.4 or newer, headless, adds a Rigify rig and baked clips, a numpy pass paints the texture, numeric gates fail the build on broken geometry or motion, and the result is shown in three.js and Unity 6 URP and scored by an independent critic loop. Starts from a reference set (front, side and back views, plus a colour image) and ships a runnable kit with an original example character (Sprout) and a large fan-study character (the Witch Doctor) with a step-by-step guide. Use when the user wants to make or polish a game-ready mini or figurine in a studied style, needs a repeatable character pipeline with measurable exit gates, or asks how the Witch Doctor fan study was made. Not for photoreal humans, high-res sculpts, or characters that must come from an image-to-3D service.
+description: Build, animate and render a 3D miniature inspired by the Witch Doctor from Warcraft Rumble. Use this skill to assemble the model in Blender, edit its procedural shapes or paint, tune its eight animation clips and spell effects, or inspect its three.js and Unity renders.
 ---
 
-# Code-built character
+# Build the Witch Doctor
 
-A method plus a runnable kit for making one character at a time, entirely from code, and for knowing when it is
-good enough. Everything is a script: the shape, the skeleton, the texture, the animation, the checks and the
-renders. That makes every step repeatable and every claim measurable. It also means the character is only as good
-as the shapes you can describe in code. See **Honest limits** before you promise a result.
+The character is defined in three Python modules. `kit/chars/wd_model.py` defines the skeleton, meshes and palette.
+`kit/chars/witchdoctor.py` poses the rig and schedules each clip. `kit/chars/wd_fx.py` builds the spirit skull,
+potion and healing totem. Follow the [illustrated walkthrough](references/11-witch-doctor-step-by-step.md) while editing them.
 
-The kit lives next to this file, in `kit/`. It builds an original example, **Sprout** (a turnip with a satchel),
-end to end in about 30 seconds.
+## Quick start
 
-## What to bring: a reference set
+Use **Blender 4.4 or newer, including Blender 5.x** and **Node 18 or newer**. If the Blender executable is outside the standard macOS
+locations, set `BLENDER` to its path. From a clone, enter the `kit/` directory next to this file. From a plugin
+installation, copy that directory into your project first so your edits survive plugin updates.
 
-Before you model anything, get the **reference images**, and ask for them if the user has not given them:
+```bash
+npm ci
+./build.sh
+node tools/serve.mjs
+```
+
+Open the studio at `http://localhost:8100/`. Use **Turnaround** for front, side and back views, **Clay** to
+inspect the geometry, and **Play clips** to test motion. The build prints the clip probes and round-trip errors,
+then ends with `all checks passed`. To render stills in Unity 6 URP on macOS, run `./unity.sh` after building.
+
+While editing animation, use `FAST=attack,hit ./build.sh` to probe those two clips. Use `QUICK=1 ./build.sh`
+to preview a model change with 256 px textures and coarser probe sampling. Run the full build for final exports.
+
+## Planning changes to the model
+
+The supplied model builds directly from its source. When comparing a change against new artwork, collect the views that show the feature you are editing.
 
 - **Front, side and back** views of the character, at the same scale and with the same lens. A turnaround sheet is
   ideal. Front and back give widths, the side gives depths and the profile; without them the back and the depth are
@@ -25,8 +40,7 @@ Before you model anything, get the **reference images**, and ask for them if the
 
 If a view is missing, say so and choose: ask for it, use another image that shows it, or declare it invented and write
 that down. The studio pages render the same views to compare (`front`, `side`, `back`, and a `turn` sheet), and Unity
-writes `turnaround.png`. Details, and what you may and may not do with someone else's artwork, are in
-`references/01-study-a-reference.md`.
+writes `turnaround.png`. The [reference guide](references/01-study-a-reference.md) explains how to measure those views.
 
 ## The pipeline
 
@@ -46,46 +60,6 @@ Stages 2 to 5 run in one command. The gates of stages 2, 3 and 5 fail the build.
 separate because they need a browser and the Unity editor. Stage 8 wraps the others and is what turns "I changed
 things" into "the score went from 5.5 to 6.6".
 
-## Quick start
-
-Requirements: **Blender 4.4 or newer** (Rigify and the glTF/FBX exporters ship with it; tested on 4.5.12 LTS and
-5.2.2 LTS), Node 18 or newer, and optionally Unity 6 (6000.x with the Universal Render Pipeline) for stage 7. Python
-needs nothing beyond Blender's bundled numpy. The animation baking writes layered actions (layer, strip, slot,
-channelbag), the API that Blender 4.4 introduced and 5.0 made the only one; older Blenders stop with a message.
-`build.sh` uses `BLENDER=/path/to/Blender` if you set it, then the `blender` on the PATH, then any `Blender*.app` in
-`/Applications` or `~/Applications`. The same character builds on both tested versions and passes the same gates, but
-the UV packing differs between versions, so textures and GLB are equivalent and not byte-identical.
-
-Work in your own copy of the kit. A marketplace install puts the skill in a cache folder that is replaced on every
-update, so anything you build or author there can be lost. Copy `kit/` (the folder next to this file) into your project
-and keep your characters in `chars/` of the copy.
-
-```bash
-cp -R <folder containing this SKILL.md>/kit ./character-kit
-cd character-kit
-npm install                     # three.js, for the studio page and the verifier
-./build.sh                      # builds sprout (set BLENDER=/path/to/blender if it is not on the PATH)
-./build.sh witchdoctor          # the large example character: minutes, and the guide in references/11
-node tools/serve.mjs            # http://localhost:8100 opens the studio page
-```
-
-The build prints one line per clip (`clean` means the probes found nothing), the round-trip errors, and then the
-verifier's checks. Expect `all checks passed` at the end.
-
-To make a new character:
-
-```bash
-cp chars/sprout.py chars/mychar.py     # edit ID, HEIGHT, BONES, parts(), clips() ... see the docstring
-QUICK=1 ./build.sh mychar              # 256 px textures, coarser probe sampling: a rough pass (it saved 20 % on the Witch Doctor: 8 of 10 minutes)
-./build.sh mychar                      # the full build and the gates
-open "http://localhost:8100/web/studio.html?id=mychar&view=turn"     # front / side / back sheet
-./unity.sh mychar                      # optional: Unity 6 studio stills into review/unity/
-```
-
-`FAST=1 ./build.sh mychar` stops after the animation and the probes: no paint, no export, nothing saved, and the
-verifier is skipped (the Witch Doctor takes 3 minutes this way, against 10 for the full build). Use it while you tune clips; `FAST=hop,hit` limits the probes to those clips and logs each
-crossing. The character module contract is documented at the top of `chars/sprout.py`.
-
 ## Operating rules
 
 Each rule has a reason and a number from the Witch Doctor study. Follow them in order of appearance.
@@ -94,10 +68,7 @@ Each rule has a reason and a number from the Witch Doctor study. Follow them in 
    close crops (see above). Write what you see as ratios of the character's height `H`, widths from front and back,
    depths from the side. A shape you only "feel" will drift by 20 % or more. Template:
    `templates/observation-checklist.md`.
-2. **Keep the reference private and original work original.** Observe in a browser; do not download, trace,
-   project, or feed it to an image-to-3D tool. Respect NoAI tags. Publish the technique, not a replica. (This kit's
-   own Witch Doctor is the author's exception to the last two sentences: a fan study the author chose to publish, with
-   the credits and the NoAI tag stated in `CREDITS.md`. It is not a precedent for yours.)
+2. **Record where each measurement came from.** Keep the source view and the height used to normalize it in your observation notes.
 3. **Few big masses first.** Silhouette and proportion carry 25 % of the score, part shapes another 25 %. Do not
    paint or rig a body whose silhouette a critic has not accepted.
 4. **Pick the voxel step `h` from the smallest feature you want to read.** On a 1.5 m character 4–9 mm worked;
@@ -106,8 +77,8 @@ Each rule has a reason and a number from the Witch Doctor study. Follow them in 
    contouring leaves a stair-step row along every diagonal of a block; use surface nets where a block must look
    carved.
 6. **Only leaf bones are scaled.** Scale on a bone with children shears everything below it as soon as the
-   children rotate. Squash is done on a leaf bone (`Body` in the example), and whatever sits on the body rides it
-   through explicit offsets (the `FOLLOW` list in `chars/sprout.py`).
+   children rotate. In `pose_frame`, the Witch Doctor scales `Torso` and `Skull`. It moves the
+   jaw, brows, ears and crest with explicit offsets in `HEAD_KIDS`.
 7. **A mirrored frame flips winding.** If `det(R) < 0` the faces of that part point inward. The signed-volume
    gate exists because this happened: an entire staff head rendered see-through and the first diagnosis ("holes")
    was wrong.
@@ -138,10 +109,8 @@ Each rule has a reason and a number from the Witch Doctor study. Follow them in 
 - Painted texture is the weakest row (4.0 → 5.0 → 5.8). Hand-painted brush variation and hue shifts inside a mass are
   not something a procedural bake gives you for free.
 - The kit has no automated visual evals, only numeric gates. The critic loop needs a person or an independent agent.
-- Blender 4.4 or newer (see Quick start); results are equivalent across versions, not byte-identical. Unity 6 needs a signed-in editor, and its first run imports the
+- Unity 6 needs a signed-in editor, and its first run imports the
   project for several minutes.
-- The example character is deliberately simple. Humanoid characters with hands, faces and clothing take far more
-  parts and far more rounds than Sprout.
 
 ## References
 

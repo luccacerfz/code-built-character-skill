@@ -403,7 +403,7 @@ def ward_parts(name, b):
 
 
 class Ward(F.Effect):
-    """Sprouts out of the ground with a big stretch, jiggles into place, then sinks back."""
+    """Rises out of the ground with a big stretch, jiggles into place, then sinks back."""
     blend = "solid"
 
     def texture(self):

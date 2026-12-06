@@ -7,7 +7,7 @@ disguise it.
 
 ```bash
 node tools/serve.mjs                     # PORT=8100 by default
-open "http://localhost:8100/web/studio.html?id=sprout&view=ref"
+open "http://localhost:8100/web/studio.html?view=ref"
 ```
 
 Query parameters: `id`, `view` (`front`, `side` and `back` are true 0°, 90° and 180° turns, to hold against a

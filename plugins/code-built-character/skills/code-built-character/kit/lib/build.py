@@ -1,6 +1,6 @@
 """Build one character end to end.
 
-blender -b --factory-startup -P lib/build.py -- sprout [--quick]
+blender -b --factory-startup -P lib/build.py -- witchdoctor [--quick]
 
   metarig -> Rigify control rig -> game skeleton -> meshes (painted textures, LOD1) -> clips (pose,
   springs, effects) -> baked onto the Rigify controls -> probes -> work/<id>.blend, web GLB, engine FBX

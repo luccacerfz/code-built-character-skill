@@ -1,6 +1,6 @@
 // Studio stills of a built character, framed like a collectible-figurine product plate: grey sweep, long lens a little
 // above eye level, soft key + soft fill + faint rim, matte painted surfaces, ambient occlusion, no bloom.
-//   ?id=sprout  &view=ref|front|side|back|turn|three|face  &clay=1  &ao=0  &tone=neutral|agx|aces  &clip=idle&t=0  &play=1
+//   ?id=witchdoctor  &view=ref|front|side|back|turn|three|face  &clay=1  &ao=0  &tone=neutral|agx|aces  &clip=idle&t=0  &play=1
 // window.studio drives it from outside; studio.save(name) writes review/studio/<name>.png.
 // The numbers (light positions, AO radius, shadow bias) were tuned on a 1.5 m figure and are scaled by height / 1.5.
 // Play mode runs the real clips (with the viewer's blending and the effects) under the same light, with a
@@ -20,7 +20,7 @@ import { Animator } from './animator.js';
 
 const params = new URLSearchParams(location.search);
 const state = {
-  id: params.get('id') || 'sprout', view: params.get('view') || 'ref', clay: params.get('clay') === '1', ao: params.get('ao') !== '0',
+  id: params.get('id') || 'witchdoctor', view: params.get('view') || 'ref', clay: params.get('clay') === '1', ao: params.get('ao') !== '0',
   tone: params.get('tone') || 'neutral', clip: params.get('clip') || 'idle', t: Number(params.get('t') || 0),
   play: params.get('play') === '1', spin: params.get('spin') === '1',
 };

@@ -1,7 +1,7 @@
 {
   "name": "code-built-character",
-  "description": "Build a stylized, rigged, fully animated 3D character from code: signed distance fields, Blender 4.4+ Rigify, a numpy paint bake, numeric gates, three.js and Unity renders and an independent critic loop. Includes a runnable kit, an original example character and a large fan-study character with a step-by-step guide.",
-  "version": "1.1.0",
+  "description": "Build a 3D miniature inspired by the Witch Doctor from Warcraft Rumble. Includes a kit for Blender 4.4+ and 5.x and a step-by-step guide to modelling, animation, spell effects and rendering.",
+  "version": "1.2.0",
   "author": {
     "name": "luccacerfz"
   },

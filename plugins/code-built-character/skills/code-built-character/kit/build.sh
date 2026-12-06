@@ -1,18 +1,18 @@
 #!/bin/sh
 # Rebuild the character from nothing: model -> Rigify rig -> animation + VFX -> measurements ->
-# web GLB + FBX -> three.js checks.   ./build.sh            (the example character)
+# web GLB + FBX -> three.js checks.   ./build.sh            (build the Witch Doctor)
 set -e
 cd "$(dirname "$0")"
 # Any Blender from 4.4 on works (Rigify and the glTF/FBX exporters ship with it); tested on 4.5.12 LTS and 5.2.2 LTS.
 # Point BLENDER at one to choose. Otherwise: the one on the PATH, then any Blender*.app in /Applications or ~/Applications.
 if [ -z "$BLENDER" ]; then
-  BLENDER="$(command -v blender)"
+  BLENDER="$(command -v blender || true)"
   for c in /Applications/Blender*.app/Contents/MacOS/Blender "$HOME"/Applications/Blender*.app/Contents/MacOS/Blender; do
     [ -z "$BLENDER" ] && [ -x "$c" ] && BLENDER="$c"
   done
 fi
 [ -z "$BLENDER" ] && { echo "Blender 4.4 or newer not found: set BLENDER=/path/to/Blender"; exit 1; }
-[ $# -eq 0 ] && set -- sprout
+[ $# -eq 0 ] && set -- witchdoctor
 Q=""; [ -n "$QUICK" ] && Q="--quick"          # QUICK=1: 256 px textures, coarser probe sampling (a rough pass)
 for id in "$@"; do
   mkdir -p "work/$id" web/assets

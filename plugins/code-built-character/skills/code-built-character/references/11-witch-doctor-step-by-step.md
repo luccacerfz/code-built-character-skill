@@ -1,33 +1,26 @@
 # 11 · Step by step: how the Witch Doctor was made
 
-This is the long answer to "how did you make it?". The Witch Doctor is a fan study of Blizzard's character from
-*Warcraft Rumble*, built entirely in code on the same kit as the original example, Sprout. Its source is in
-`kit/chars/`:
+Build a 3D miniature inspired by the Witch Doctor from *Warcraft Rumble*. Start with these modules in `kit/chars/`.
 
 | File | What is in it |
 |---|---|
-| `wd_model.py` | proportions, colours, joints, bones, every solid piece, the painted ramps per mass |
-| `witchdoctor.py` | the module the build reads: effects list, springs, animation channels, pose, 8 clips, probes |
-| `wd_fx.py` | the character's own effects: ground sigil, wisps, healing motes, spirit skull, potion bottle, ward |
+| [wd_model.py](../kit/chars/wd_model.py) | proportions, colours, joints, bones, every solid piece, the painted ramps per mass |
+| [witchdoctor.py](../kit/chars/witchdoctor.py) | the module the build reads: effects list, springs, animation channels, pose, 8 clips, probes |
+| [wd_fx.py](../kit/chars/wd_fx.py) | the character's own effects: ground sigil, wisps, healing motes, spirit skull, potion bottle, ward |
 
 Read this file next to the code. Every step names the function to open. For the reasoning behind each stage, the
 chapters `01` to `08` go deeper; `09` is the short case study with the scores and the mistakes.
 
-**What it is.** A hand-coded attempt to reproduce someone else's design, made by the author together with an AI
-assistant that looked at the artwork and measured it, and written down as numbers and shapes. It is a replica in
-intent, and it falls short of the reference: the critic scored the last scored round at 6.6 out of a target of 8.5
-(see step 13), and the final round was built but never scored. The design belongs to Blizzard; the code is the
-author's. `CREDITS.md` says plainly how the artwork was looked at, and the README says why this is an exception.
-
 ## Step 0 · Run it
+
+Use Blender 4.4 or newer, including Blender 5.x. The rig writes animation curves to layered actions.
+Set `BLENDER` to the executable path to choose between installations.
 
 ```bash
 cd plugins/code-built-character/skills/code-built-character/kit
-npm install
-FAST=1 ./build.sh witchdoctor      # animation and probes only, nothing saved: about 3 minutes, for tuning clips
-QUICK=1 ./build.sh witchdoctor     # 256 px textures, coarser probes: saves little here (about 8 of 10 minutes)
-./build.sh witchdoctor             # the real build: 2048 px textures, every probe, then all gates
-node tools/serve.mjs               # http://localhost:8100/web/studio.html?id=witchdoctor
+npm ci
+./build.sh                         # full textures, animation, exports and checks
+node tools/serve.mjs               # open http://localhost:8100/
 ```
 
 Expect about 6 minutes of Blender time (356 s on the machine this was written on) and about 10 minutes for the whole
@@ -320,22 +313,16 @@ still different from the picture after the early rounds: the staff head is a rou
 more open, forked shape; the hair is four lobes where the picture has one continuous gesture; the poncho folds read as
 soft waves, not deep creases; the hands read as parallel bands; and the paint is a procedural bake with no brush work.
 
-## Step 14 · Make your own
+## Step 14 · Iterate on the Witch Doctor
 
-1. Copy `chars/sprout.py` (small) or this character (large) and rename it.
-2. Do step 1 on your reference, with front, side and back if you can get them.
-3. Put the proportions at the top as constants in one unit.
-4. Write the joints, then `bones()`.
-5. Write one function per mass that returns `Part`s. Build the three masses that decide the silhouette first.
-6. Run `QUICK=1 ./build.sh yourid` after each mass until the closed-solid gate passes.
-7. Add springs and one clip (the idle). Add the probes your pieces need.
-8. Paint: tones, a crease colour, ramps by mass.
-9. Render with the studio, measure with `PAINTSTATS=1` and pixel samples, then ask an independent critic.
-10. Add the secondary relief last, and only after the critic has accepted the big shapes.
+Choose the studio view that shows your change. For example, when adjusting the crest, edit `HAIR_H` in
+`wd_model.py`, run `QUICK=1 ./build.sh`, and compare the tip against the staff in the turnaround.
+For a timing change, edit `attack()` in `witchdoctor.py` and run `FAST=attack ./build.sh` to check the motion.
+Run `./build.sh` to export the full-resolution model and replay the result in the studio.
 
 ## Step 15 · What it cost
 
-Measured on the kit build of the source in this repository (Blender 4.5.12, macOS; the same build also passes every gate on Blender 5.2.2 LTS, in about the same time (10 min 24 s against 10 min 20 s on 4.5.12)):
+Measured on the kit build of the source in this repository (Blender 4.5.12, macOS):
 
 | What | Value |
 |---|---|
