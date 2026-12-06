@@ -2,9 +2,7 @@
 
 A 3D miniature inspired by the Witch Doctor from *Warcraft Rumble*. This kit builds the model, paints its textures and animates it entirely in code.
 
-| three.js | Unity 6 URP |
-|:---:|:---:|
-| ![Witch Doctor holding his staff, front and back three-quarter views in three.js](docs/images/witchdoctor-three.jpg) | ![Painted Witch Doctor rendered in Unity](docs/images/witchdoctor-unity.jpg) |
+![Witch Doctor holding his staff, front and back three-quarter views in three.js](docs/images/witchdoctor-three.jpg)
 
 ![Witch Doctor animation reel showing the staff, spells and poses from round four](docs/video/witchdoctor-animations.webp)
 

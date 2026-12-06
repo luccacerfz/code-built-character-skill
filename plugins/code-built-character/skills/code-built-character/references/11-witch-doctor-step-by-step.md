@@ -284,11 +284,6 @@ the kit build of this exact source.
 </p>
 <p align="center"><sub><code>clay=1</code>: the shapes without paint. This is the view to hold against a sculpt.</sub></p>
 
-<p align="center">
-  <img src="../../../../../docs/images/witchdoctor-unity.jpg" alt="The Witch Doctor in the Unity 6 URP studio, front and back three-quarter views" width="92%">
-</p>
-<p align="center"><sub>The Unity 6 URP studio (<code>./unity.sh witchdoctor</code>): the same pose, soft area shadows, effects and LOD1 off.</sub></p>
-
 Two lessons from this stage. Stale emissive maps from an earlier model painted red blotches on a skull in Unity only,
 so the Unity script now trusts only the manifest and never a folder listing. And the three.js Neutral tone map was
 chosen by comparing it with AgX on the same frame: AgX washed out the saturated blue and red.
